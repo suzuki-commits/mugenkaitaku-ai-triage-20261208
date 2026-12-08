@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>無限開拓株式会社様 業務のAI活用トリアージ｜株式会社コミクス</title>
+<style>
+:root {
+  --blue:#0068B6; --red:#FB4113; --ink:#221714; --navy:#14213D; --bg:#F5F7FA; --line:#D9DEE7;
+  --auto:#1A7A5A; --auto-bg:#E8F4EF; --collab:#1F5AA6; --collab-bg:#E8EFF9; --human:#8A2F5E; --human-bg:#F6EAF0;
+  --muted:#4A4F5C;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  color:var(--ink); background:#fff; font-size:17px; line-height:1.8; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header.hero { background:var(--navy); color:#fff; padding:56px 0 48px; border-left:10px solid var(--red); }
+.kicker { letter-spacing:.2em; font-weight:700; color:#F2C14E; font-size:15px; }
+.hero h1 { font-size:44px; line-height:1.3; margin:14px 0 10px; }
+.hero .sub { font-size:21px; color:#E6EAF2; margin:0; }
+.hero .meta { margin-top:22px; font-size:17px; color:#E6EAF2; }
+.hero .meta b { color:#fff; }
+section { padding:56px 0 8px; }
+h2 { font-size:30px; margin:0 0 22px; padding-left:16px; border-left:8px solid var(--blue); line-height:1.35; }
+h2 small { display:block; font-size:15px; color:var(--blue); letter-spacing:.12em; font-weight:700; }
+.cards3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.count { background:var(--bg); border-top:8px solid; padding:18px 22px; }
+.count.auto { border-color:var(--auto); } .count.collab { border-color:var(--collab); } .count.human { border-color:var(--human); }
+.count .name { font-weight:700; font-size:22px; }
+.count.auto .name { color:var(--auto); } .count.collab .name { color:var(--collab); } .count.human .name { color:var(--human); }
+.count .num { font-size:56px; font-weight:800; line-height:1.1; }
+.count .num span { font-size:18px; font-weight:400; color:var(--muted); margin-left:8px; }
+.summary { margin-top:22px; background:var(--bg); border-left:8px solid var(--red); padding:20px 26px; font-size:19px; }
+.top3 { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.top3 span { background:var(--auto); color:#fff; padding:6px 14px; border-radius:999px; font-size:16px; font-weight:700; }
+.overview { background:var(--bg); padding:22px 26px; font-size:18px; }
+.overview .ind { font-weight:700; color:var(--blue); margin-bottom:8px; }
+.catblock { margin-bottom:34px; }
+.cathead { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-bottom:14px; }
+.badge { color:#fff; font-weight:700; padding:4px 14px; font-size:19px; }
+.badge.auto { background:var(--auto); } .badge.collab { background:var(--collab); } .badge.human { background:var(--human); }
+.catcount { font-weight:700; font-size:19px; }
+.catlead { color:var(--muted); font-size:17px; }
+.opgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.op { border:1px solid var(--line); border-left:6px solid; padding:16px 18px; background:#fff; }
+.op.auto { border-left-color:var(--auto); } .op.collab { border-left-color:var(--collab); } .op.human { border-left-color:var(--human); }
+.op h4 { margin:0 0 4px; font-size:21px; line-height:1.4; }
+.op .desc { margin:0 0 8px; color:var(--muted); font-size:17px; }
+.op .role { margin:0 0 6px; font-size:17px; }
+.op .lbl { display:inline-block; font-size:14px; font-weight:700; color:#fff; background:var(--ink); padding:1px 8px; margin-right:8px; vertical-align:2px; }
+.op .why { margin:0 0 8px; font-size:17px; color:var(--muted); }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { font-size:15px; background:var(--bg); border:1px solid var(--line); padding:2px 10px; }
+.chip.strong { background:var(--ink); color:#fff; border-color:var(--ink); font-weight:700; }
+.matrix { display:grid; grid-template-columns:44px repeat(5,1fr); gap:4px; }
+.cell { background:var(--bg); min-height:92px; padding:6px; display:flex; flex-direction:column; gap:5px; }
+.cell.qw { background:#E3F2EA; }
+.dot { font-size:15px; line-height:1.4; color:#fff; padding:4px 8px; display:flex; justify-content:space-between; gap:6px; }
+.dot b { background:#fff; color:var(--ink); border-radius:999px; min-width:24px; height:22px; line-height:22px; text-align:center; font-size:14px; align-self:flex-start; flex-shrink:0; }
+.mxscroll { overflow-x:auto; }
+.mxhint { display:none; font-size:15px; color:var(--muted); margin-bottom:6px; }
+p, li, .summary, .overview { text-wrap:pretty; }
+.dot.auto { background:var(--auto); } .dot.collab { background:var(--collab); }
+.axis-y, .axis-x { display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; }
+.axis-x { padding:4px 0; }
+.mxcap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:16px; color:var(--muted); margin:10px 0 0 48px; }
+.legend { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px; font-size:16px; }
+.legend i { display:inline-block; width:16px; height:16px; vertical-align:-2px; margin-right:6px; }
+.road { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.phase { background:var(--bg); }
+.phhead { color:#fff; padding:14px 20px; }
+.phase.p1 .phhead { background:var(--auto); } .phase.p2 .phhead { background:var(--collab); } .phase.p3 .phhead { background:var(--human); }
+.phhead .en { display:block; font-weight:800; letter-spacing:.12em; font-size:22px; }
+.phhead .ja { font-weight:700; font-size:19px; }
+.phlead { padding:14px 20px 0; margin:0; font-size:16px; color:var(--muted); }
+.phase ol { margin:10px 0 0; padding:0 20px 18px 42px; }
+.phase li { font-size:18px; font-weight:700; margin-bottom:8px; }
+.phase li span { display:block; font-weight:400; font-size:15px; color:var(--muted); }
+ol.actions { counter-reset:a; list-style:none; padding:0; margin:0; }
+ol.actions li { counter-increment:a; position:relative; padding:14px 18px 14px 74px; margin-bottom:12px; background:var(--bg); font-size:18px; }
+ol.actions li::before { content:counter(a); position:absolute; left:16px; top:12px; width:42px; height:42px; border-radius:50%;
+  background:var(--navy); color:#fff; font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; border:3px solid var(--red); }
+ul.plain { padding-left:22px; margin:0; } ul.plain li { margin-bottom:8px; word-break:break-all; }
+footer { margin-top:56px; padding:26px 0 40px; border-top:1px solid var(--line); font-size:16px; color:var(--muted); }
+@media (max-width:760px) {
+  .hero h1 { font-size:32px; } .hero .sub { font-size:18px; }
+  h2 { font-size:25px; }
+  .opgrid, .road { grid-template-columns:1fr; }
+  .cards3 { gap:8px; }
+  .count { padding:10px 10px; border-top-width:6px; }
+  .count .name { font-size:17px; }
+  .count .num { font-size:38px; }
+  .count .num span { display:block; margin-left:0; font-size:15px; }
+  .top3 span { border-radius:6px; }
+  .mxhint { display:block; }
+  .matrix { min-width:720px; }
+  .dot { font-size:14px; }
+  .mxcap { min-width:672px; }
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">BUSINESS AUTOMATION TRIAGE</div>
+  <h1>無限開拓株式会社 様<br>業務の AI 活用トリアージ</h1>
+  <p class="sub">自動化／協働／人間専任の仕分けと、導入の優先順位</p>
+  <div class="meta"><b>貴社へのご提案</b>　｜　分析日 2026-12-08　｜　作成 株式会社コミクス</div>
+</div></header>
+
+<main class="wrap">
+<section id="summary">
+  <h2><small>01 SUMMARY</small>総括</h2>
+  <div class="cards3">
+    <div class="count auto"><div class="name">自動化推奨</div><div class="num">5<span>／ 18 件</span></div></div>
+    <div class="count collab"><div class="name">協働</div><div class="num">8<span>／ 18 件</span></div></div>
+    <div class="count human"><div class="name">人間専任</div><div class="num">5<span>／ 18 件</span></div></div>
+  </div>
+  <div class="summary">貴社業務18件を、自動化推奨5件・協働8件・人間専任5件に仕分けました。<br>最優先は決裁者向けDM文面、初回相談の提案書、集客・採用記事の3つです。<br>ご縁の見極め・価格の決定・送信ルールの判断は、人が担う前提で設計しています。
+    <div class="top3"><span>最優先 1　決裁者向けDM文面の作成</span><span>最優先 2　初回相談の準備と提案書</span><span>最優先 3　集客・採用記事の制作</span></div>
+  </div>
+</section>
+
+<section id="overview">
+  <h2><small>02 COMPANY</small>事業概要</h2>
+  <div class="overview"><div class="ind">業種　営業支援（決裁者アプローチ）／集客・採用支援／オンライン秘書／美容サロン</div>2025年10月設立。本店は東京都豊島区南池袋（2026年11月に大阪市から移転）。<br>代表取締役は上野光一氏、取締役は谷口虎之介氏。従業員50名（業務委託を含む）。<br>決裁者へのSNS DM営業・アポ獲得・交流会代行などの営業支援を軸に、<br>記事による集客・採用の仕組み化、オンライン秘書、AI開発、<br>ネイルサロン「melt.」の運営まで展開。サイト上の記載では130社以上を支援。</div>
+</section>
+
+<section id="triage">
+  <h2><small>03 TRIAGE</small>業務の仕分け（18 件）</h2>
+  <div class="catblock auto"><div class="cathead"><span class="badge auto">自動化推奨</span><span class="catcount">5 件</span><span class="catlead">AI・ツールで完全自動化、または大半を代替できる業務</span></div><div class="opgrid"><article class="op auto"><h4>決裁者リストの作成</h4><p class="desc">顧客ごとのターゲット条件に合う企業と決裁者を、公開情報から洗い出す</p><p class="role"><span class="lbl">AIの使い方</span>企業サイト・求人・プレスリリース等の公開情報から業種・規模・役職の条件でリストを作り、Claudeで提案先としての合う度合いを採点して並べる</p><p class="why">条件を決めれば機械的に作れる。リストの質がアポ数を左右する</p><div class="chips"><span class="chip">売上インパクト 4</span><span class="chip">導入難易度 2</span><span class="chip strong">優先度 6</span></div></article><article class="op auto"><h4>月次の成果レポート作成</h4><p class="desc">顧客へ毎月届ける、記事の表示・クリック、DM送付・アポ獲得の実績報告</p><p class="role"><span class="lbl">AIの使い方</span>Search Console・アクセス解析とDM・アポの実績表を自動集計し、Claudeで所見と翌月の打ち手の下書きを付けたレポートを作成（担当が一読して送付）</p><p class="why">3か月・半年・1年の契約更新の判断材料になる。集計は定型で自動化しやすい</p><div class="chips"><span class="chip">売上インパクト 4</span><span class="chip">導入難易度 2</span><span class="chip strong">優先度 6</span></div></article><article class="op auto"><h4>交流会代行の参加報告</h4><p class="desc">「みんなの社長室長」で代理出席した交流会の報告と、見込み先の一覧づくり</p><p class="role"><span class="lbl">AIの使い方</span>代理出席者のメモと名刺画像から、Claudeで参加報告と見込み先の一覧を決まった書式で自動作成</p><p class="why">書式が決まっており判断が少ない。報告が早いほど次の接触につながる</p><div class="chips"><span class="chip">売上インパクト 2</span><span class="chip">導入難易度 1</span><span class="chip strong">優先度 3</span></div></article><article class="op auto"><h4>請求と成果報酬の計算</h4><p class="desc">月額プラン・アポ単価・成果報酬など、料金体系の違う請求の計算と請求書の発行</p><p class="role"><span class="lbl">AIの使い方</span>アポ・成約の実績表と会計ソフトを連携し、サービスごとの請求額を自動計算して請求書の発行と入金確認まで自動化</p><p class="why">サービスごとに料金の決め方が違い、手計算だと誤りが出やすい</p><div class="chips"><span class="chip">売上インパクト 2</span><span class="chip">導入難易度 2</span><span class="chip strong">優先度 2</span></div></article><article class="op auto"><h4>サロンの予約対応とリマインド</h4><p class="desc">ネイルサロン「melt.」（池袋・仙台）の予約受付、前日の連絡、空き枠の案内</p><p class="role"><span class="lbl">AIの使い方</span>予約システムの自動リマインドを設定し、InstagramやLINEの空き枠の問い合わせにチャットボットで一次回答</p><p class="why">2店舗のため削減工数は小さいと推定。予約システムの機能で足りる範囲が多い</p><div class="chips"><span class="chip">売上インパクト 1</span><span class="chip">導入難易度 2</span><span class="chip strong">優先度 0</span></div></article></div></div>
+  <div class="catblock collab"><div class="cathead"><span class="badge collab">協働</span><span class="catcount">8 件</span><span class="catlead">AIが下書き・分析し、人が判断して仕上げる業務</span></div><div class="opgrid"><article class="op collab"><h4>決裁者向けDM文面の作成</h4><p class="desc">Facebook・LinkedInで決裁者に送るDMの文面を、相手ごとに書き分ける</p><p class="role"><span class="lbl">AIの使い方</span>AI：相手の公開プロフィールから、1人ずつ違う書き出しのDM案を作成／人：確かめて手で送り、返信と配信停止に対応</p><p class="why">アポ数に直結する中核業務。自動送信はSNSの規約に触れるため、送信は人が行う</p><div class="chips"><span class="chip">売上インパクト 5</span><span class="chip">導入難易度 1</span><span class="chip strong">優先度 9</span></div></article><article class="op collab"><h4>初回相談の準備と提案書</h4><p class="desc">無料相談の前に相手の事業を調べ、合うサービスの組み合わせと提案書をつくる</p><p class="role"><span class="lbl">AIの使い方</span>AI：相手のサイトと予約内容から、課題の仮説・合うサービス・提案書の下書きを作成／人：提案内容と価格を決める</p><p class="why">受注に直結する顧客接点。サービスが12あるため、選び分けの下準備をAIに任せる効果が大きい</p><div class="chips"><span class="chip">売上インパクト 5</span><span class="chip">導入難易度 1</span><span class="chip strong">優先度 9</span></div></article><article class="op collab"><h4>集客・採用記事の制作</h4><p class="desc">「ほったらかし集客」「ほったらかし採用」で、顧客ごとに検索・AI経由で読まれる記事をつくる</p><p class="role"><span class="lbl">AIの使い方</span>AI：狙う検索語と取材メモから、AI検索にも引用されやすい構成と本文の下書きを作成／人：事実確認と言い回しを仕上げて公開</p><p class="why">月額契約の中核の納品物。事実確認の手順を型にすると、品質のぶれと手戻りが減る</p><div class="chips"><span class="chip">売上インパクト 5</span><span class="chip">導入難易度 2</span><span class="chip strong">優先度 8</span></div></article><article class="op collab"><h4>SNS投稿の作成</h4><p class="desc">Threads運用代行の投稿と、自社のYouTube・Instagram・X・Threadsでの発信</p><p class="role"><span class="lbl">AIの使い方</span>AI：顧客ごとの口調の見本と話題の候補から、投稿案を週単位でまとめて作成／人：表現と主張を確かめて予約投稿する</p><p class="why">本数が多く案出しの負担が大きいと推定。口調の監修は人が担う</p><div class="chips"><span class="chip">売上インパクト 3</span><span class="chip">導入難易度 1</span><span class="chip strong">優先度 5</span></div></article><article class="op collab"><h4>マッチング候補の抽出</h4><p class="desc">「無限開拓マッチング」等で、会わせると話が進みそうな決裁者どうしを選ぶ</p><p class="role"><span class="lbl">AIの使い方</span>AI：登録者・決裁者の情報を同じ形式に揃えたうえで、組み合わせ候補と理由を一覧にする／人：ご縁を見極めて紹介先を決める</p><p class="why">アポ保証の事業の要。ただし登録者・決裁者の情報の整備が前提になる</p><div class="chips"><span class="chip">売上インパクト 4</span><span class="chip">導入難易度 4</span><span class="chip strong">優先度 4</span></div></article><article class="op collab"><h4>契約後の初期設計</h4><p class="desc">申込時のヒアリングをもとに、ターゲット条件・記事テーマ・DMの方針を決める</p><p class="role"><span class="lbl">AIの使い方</span>AI：ヒアリング記録から、ターゲット条件・記事テーマ・DM方針の初期案を作成／人：顧客と話して合意する</p><p class="why">立ち上がりの速さが初月の成果を左右する。たたき台は早く、合意は人で</p><div class="chips"><span class="chip">売上インパクト 3</span><span class="chip">導入難易度 2</span><span class="chip strong">優先度 4</span></div></article><article class="op collab"><h4>オンライン秘書業務の下準備</h4><p class="desc">「無限秘書」で受ける日程調整・メール整理・議事録・資料作成</p><p class="role"><span class="lbl">AIの使い方</span>AI：メールの要約と返信案、会議の文字起こしからの議事録、資料の下書きを先に作成／人：秘書が確かめて依頼者とやり取りする</p><p class="why">1人の秘書が受け持てる依頼者数が増え、利益率に効く。依頼者との信頼は人が担う</p><div class="chips"><span class="chip">売上インパクト 3</span><span class="chip">導入難易度 2</span><span class="chip strong">優先度 4</span></div></article><article class="op collab"><h4>委託メンバーの募集と選考</h4><p class="desc">業務委託メンバーの応募の整理、面談の準備、稼働開始時の手順書づくり</p><p class="role"><span class="lbl">AIの使い方</span>AI：応募内容の要約、面談の質問案、稼働開始時の手順書を作成／人：合否と任せる範囲を決める</p><p class="why">設立1年強で業務委託を含め50名規模。書類の下準備はAI、人を見る判断は人</p><div class="chips"><span class="chip">売上インパクト 2</span><span class="chip">導入難易度 1</span><span class="chip strong">優先度 3</span></div></article></div></div>
+  <div class="catblock human"><div class="cathead"><span class="badge human">人間専任</span><span class="catcount">5 件</span><span class="catlead">人の判断・信頼・創造性が本質で、AIに渡さない業務</span></div><div class="opgrid"><article class="op human"><h4>紹介するご縁の見極め</h4><p class="desc">誰と誰を会わせるか、どの決裁者に貴社として声をかけるかの最終判断</p><p class="role"><span class="lbl">人が担う理由</span>「会いたい人に、会える会社」の価値そのもの。AIは候補出しまで</p><div class="chips"><span class="chip">売上インパクト 5</span></div></article><article class="op human"><h4>重要商談と価格の決定</h4><p class="desc">顧客との商談、成果報酬や最低契約の条件、個別見積の価格を決める</p><p class="role"><span class="lbl">人が担う理由</span>信頼と臨機応変な判断が成約を左右する。AIは準備と下書きまで</p><div class="chips"><span class="chip">売上インパクト 5</span></div></article><article class="op human"><h4>事業の選択と上場準備の判断</h4><p class="desc">12のサービスとサロン事業への力の配分、2027年12月の上場目標に向けた準備の判断</p><p class="role"><span class="lbl">人が担う理由</span>結果責任を伴う経営判断で、経営陣が担う</p><div class="chips"><span class="chip">売上インパクト 5</span></div></article><article class="op human"><h4>送信ルールと個人情報の線引き</h4><p class="desc">DMやフォーム営業の送信ルール、決裁者や顧客の情報をAIに入れてよい範囲の判断</p><p class="role"><span class="lbl">人が担う理由</span>SNSの規約や特定電子メール法に関わり、信用を守る判断は事業者が持つ</p><div class="chips"><span class="chip">売上インパクト 4</span></div></article><article class="op human"><h4>委託メンバーの評価と任せ方</h4><p class="desc">業務委託を含むメンバーの評価、担当顧客の割り振り、育成の方針</p><p class="role"><span class="lbl">人が担う理由</span>人を評価し動機づける仕事で、信頼関係が前提になる</p><div class="chips"><span class="chip">売上インパクト 4</span></div></article></div></div>
+</section>
+
+<section id="matrix">
+  <h2><small>04 PRIORITY</small>優先度マトリクス</h2>
+  <div class="legend"><span><i style="background:var(--auto)"></i>自動化推奨</span><span><i style="background:var(--collab)"></i>協働</span>
+    <span><i style="background:#E3F2EA;border:1px solid #9CCBB3"></i>クイックウィン領域（優先度 5 以上）</span><span>丸の数字＝優先度（売上×2−難易度）</span></div>
+  <div class="mxhint">表は横にスクロールできます →</div>
+  <div class="mxscroll"><div class="matrix"><div class="axis-y">5</div><div class="cell qw"><span class="dot collab">決裁者向けDM文面の作成<b>9</b></span><span class="dot collab">初回相談の準備と提案書<b>9</b></span></div><div class="cell qw"><span class="dot collab">集客・採用記事の制作<b>8</b></span></div><div class="cell qw"></div><div class="cell"></div><div class="cell"></div><div class="axis-y">4</div><div class="cell qw"></div><div class="cell qw"><span class="dot auto">決裁者リストの作成<b>6</b></span><span class="dot auto">月次の成果レポート作成<b>6</b></span></div><div class="cell qw"></div><div class="cell"><span class="dot collab">マッチング候補の抽出<b>4</b></span></div><div class="cell"></div><div class="axis-y">3</div><div class="cell qw"><span class="dot collab">SNS投稿の作成<b>5</b></span></div><div class="cell"><span class="dot collab">契約後の初期設計<b>4</b></span><span class="dot collab">オンライン秘書業務の下準備<b>4</b></span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="axis-y">2</div><div class="cell"><span class="dot auto">交流会代行の参加報告<b>3</b></span><span class="dot collab">委託メンバーの募集と選考<b>3</b></span></div><div class="cell"><span class="dot auto">請求と成果報酬の計算<b>2</b></span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="axis-y">1</div><div class="cell"></div><div class="cell"><span class="dot auto">サロンの予約対応とリマインド<b>0</b></span></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="axis-corner"></div><div class="axis-x">1</div><div class="axis-x">2</div><div class="axis-x">3</div><div class="axis-x">4</div><div class="axis-x">5</div></div>
+  <div class="mxcap"><span>縦軸：売上インパクト（上ほど大）</span><span>横軸：導入難易度（右ほど難）</span></div></div>
+</section>
+
+<section id="roadmap">
+  <h2><small>05 ROADMAP</small>実装ロードマップ</h2>
+  <div class="road"><div class="phase p1"><div class="phhead"><span class="en">PHASE 1</span><span class="ja">クイックウィン</span></div><p class="phlead">売上への効き目が大きく、導入が軽い業務から。早く成果を出して社内の納得を得る</p><ol><li>決裁者向けDM文面の作成<span>協働・優先度 9</span></li><li>初回相談の準備と提案書<span>協働・優先度 9</span></li><li>集客・採用記事の制作<span>協働・優先度 8</span></li><li>決裁者リストの作成<span>自動化推奨・優先度 6</span></li><li>月次の成果レポート作成<span>自動化推奨・優先度 6</span></li><li>SNS投稿の作成<span>協働・優先度 5</span></li></ol></div><div class="phase p2"><div class="phhead"><span class="en">PHASE 2</span><span class="ja">本命</span></div><p class="phlead">中核業務をAIで変える。データ整備や仕組みづくりが要るぶん、効果も大きい</p><ol><li>マッチング候補の抽出<span>協働・優先度 4</span></li><li>契約後の初期設計<span>協働・優先度 4</span></li><li>オンライン秘書業務の下準備<span>協働・優先度 4</span></li><li>交流会代行の参加報告<span>自動化推奨・優先度 3</span></li><li>委託メンバーの募集と選考<span>協働・優先度 3</span></li><li>請求と成果報酬の計算<span>自動化推奨・優先度 2</span></li></ol></div><div class="phase p3"><div class="phhead"><span class="en">PHASE 3</span><span class="ja">将来</span></div><p class="phlead">投資対効果を見て段階的に導入する</p><ol><li>サロンの予約対応とリマインド<span>自動化推奨・優先度 0</span></li></ol></div></div>
+</section>
+
+<section id="actions">
+  <h2><small>06 ACTIONS</small>推奨アクション</h2>
+  <ol class="actions"><li>最初に、決裁者や顧客の情報をAIに入れてよい範囲と、DM・フォーム営業の送信ルールを1枚の社内ルールにまとめることをお勧めします</li><li>DMは、相手の公開プロフィールからAIが1人ずつ違う書き出しを作り、人が確かめて手で送る型にすると、量と質を両立しやすくなります</li><li>集客・採用記事は、AIの下書きに事実確認と顧客らしい言い回しを人が足す手順を型にし、品質のぶれを抑えることをお勧めします</li><li>月次の成果レポートを自動化し、担当者は数字の読み解きと翌月の打ち手の相談に集中すると、契約更新の判断材料が揃います</li><li>マッチング候補の抽出は、登録者・決裁者の情報を同じ形式に揃えることから始め、紹介の最終判断は引き続き人が担う設計をお勧めします</li></ol>
+</section>
+
+<section id="sources">
+  <h2><small>07 NOTES</small>データソースと注意事項</h2>
+  <ul class="plain"><li>https://www.mugenkaitaku.com/company ・/ ・/about ・/trust ・/tokushoho ・/contact ・/news（会社概要・役員・事業内容・サービス一覧・導入事例。2026年12月8日閲覧）</li><li>業界一般知識（営業代行・コンテンツ制作・オンライン秘書の標準業務。推定を含む）</li><li>売上・案件数・問い合わせ件数は公開情報になく、効果の数値は出していない</li><li>対象外: AI開発（受託開発）、経営コンサルティング、コミュニティ運営（Z経済圏）、ネイルの施術（公開情報が少ない、または人が担う前提のため）</li></ul>
+  <ul class="plain" style="margin-top:16px"><li>本資料は公開情報と業界一般知識にもとづく初期のトリアージで、実際の業務実態とは差が出ることがあります。</li><li>優先度は「売上インパクト × 2 − 導入難易度」で算出し、売上への効き目が大きく導入が軽い業務を上位に置いています。</li><li>「人間専任」の業務は、AIに代わらせず人が担うべき領域として意図的に残しています。</li><li>導入の難しさと効果は前提条件で変わります。Phase 1 に着手した後の実測で、Phase 2 以降を見直すことをお勧めします。</li><li>具体的なツールの選定と費用の見積もりは、対象業務をお聞きしたうえで個別に詰めます。</li></ul>
+</section>
+</main>
+
+<footer><div class="wrap">株式会社コミクス（COMIX Inc.）｜ AI 業務トリアージ ｜ 作成日 2026-12-08</div></footer>
+</body>
+</html>
